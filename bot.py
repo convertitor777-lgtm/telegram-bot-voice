@@ -11,6 +11,11 @@ VOICES = {
     "fabiola": "it-IT-FabiolaNeural",
     "isabella": "it-IT-IsabellaNeural"
 }
+VOICE_SETTINGS = {
+    "elsa": {"rate": "+4%", "pitch": "+1Hz"},
+    "fabiola": {"rate": "+0%", "pitch": "+0Hz"},
+    "isabella": {"rate": "-3%", "pitch": "-1Hz"}
+} 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     context.user_data.setdefault("voice", "elsa")
@@ -34,17 +39,17 @@ async def text_to_voice(update: Update, context: ContextTypes.DEFAULT_TYPE):
     testo = update.message.text.strip()
     if not testo:
         return
-
-    voce_scelta = VOICES[context.user_data.get("voice", "elsa")]
-    await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="record_voice")
-
+                                            
+                        await context.bot.send_chat_action(chat_id=update.effective_chat.id, action="record_voice")
+            voce_key = context.user_data.get("voice", "elsa")
+        voce_scelta = VOICES.get(voce_key, "it-IT-ElsaNeural")
+        settings = VOICE_SETTINGS.get(voce_key, {"rate": "+0%", "pitch": "+0Hz"})
     with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
         tmp_path = tmp.name
 
     try:
-        communicate = edge_tts.Communicate(text=testo, voice=voce_scelta)
-        await communicate.save(tmp_path)
-        with open(tmp_path, "rb") as audio:
+   communicate = edge_tts.Communicate(text=testo, voice=voce_scelta, rate=settings["rate"], pitch=settings["pitch"])     communicate = edge_tts.Communicate(text=testo, voice=     communicate = edge_tts.Communicate(text=testo, voice=voce_scelta, rate=settings["rate"], pitch=settings["pitch"]) await communicate.save(tmp_path)
+                  await communicate.save(tmp_path)  with open(tmp_path, "rb") as audio:
             await update.message.reply_voice(voice=audio)
     finally:
         if os.path.exists(tmp_path):
