@@ -14,10 +14,10 @@ from telegram.ext import (
     filters,
 )
 
-TOKEN = os.environ.get("9027680616:AAEdiSVke3-sM1Pb4812DRA0vkY4CVRr50c", "").strip()
+TOKEN = "9027680616:AAEdiSVke3-sM1Pb4812DRA0vkY4CVRr50c"
 ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 
-# Solo voci femminili (puoi personalizzare anche eventuali voice_id ElevenLabs se usi il motore opzionale)
+# Solo voci femminili (puoi collegare anche ID voce ElevenLabs opzionali tramite env)
 FEMALE_VOICES = {
     "elsa": {
         "label": "Elsa (IT)",
@@ -229,7 +229,6 @@ async def generate_voice_file(text: str, voice_key: str, emotion_key: str, outpu
             _elevenlabs_request(shaped_text, voice_info["elevenlabs_id"], profile, output_path)
             return
         except Exception:
-            # Se ElevenLabs fallisce o finisce i crediti, ripiega su edge-tts senza bloccare il bot
             pass
 
     await synthesize_with_edge(
@@ -372,7 +371,7 @@ async def handle_text(update: Update, context: ContextTypes.DEFAULT_TYPE) -> Non
 
 def main() -> None:
     if not TOKEN:
-        raise RuntimeError("Variabile d'ambiente BOT_TOKEN non impostata.")
+        raise RuntimeError("TOKEN non impostato.")
 
     app = ApplicationBuilder().token(TOKEN).build()
     app.add_handler(CommandHandler("start", start_command))
