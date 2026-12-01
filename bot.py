@@ -4,7 +4,7 @@ import edge_tts
 from telegram import Update
 from telegram.ext import ApplicationBuilder, CommandHandler, ContextTypes, MessageHandler, filters
 
-BOT_TOKEN = "9027680616:AAGAKkJTap2Ahz4KXp2hvuB8SJfvrwu-VEM"
+BOT_TOKEN ="9027680616:AAEdiSVke3-sM1Pb4812DRA0vkY4CVRr50c"
 
 VOICES = {
     "elsa": "it-IT-ElsaNeural",
