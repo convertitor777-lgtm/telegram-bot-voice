@@ -14,7 +14,7 @@ from telegram.ext import (
     filters,
 )
 
-TOKEN = os.environ.get("BOT_TOKEN", "").strip()
+TOKEN = os.environ.get("9027680616:AAEdiSVke3-sM1Pb4812DRA0vkY4CVRr50c", "").strip()
 ELEVENLABS_API_KEY = os.environ.get("ELEVENLABS_API_KEY", "").strip()
 
 # Solo voci femminili (puoi personalizzare anche eventuali voice_id ElevenLabs se usi il motore opzionale)
